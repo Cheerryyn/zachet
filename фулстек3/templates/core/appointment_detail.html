@@ -1,0 +1,88 @@
+{% extends 'base.html' %} {% block title %}Запись на прием - МедБук{% endblock %} {% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'appointment_list' %}">Записи</a></li>
+            <li class="breadcrumb-item active">Детали записи</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Информация о записи</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="200">Пациент:</th>
+                            <td>
+                                <a href="{% url 'patient_detail' appointment.patient.pk %}">
+                                    {{ appointment.patient.last_name }} {{ appointment.patient.first_name }}
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Врач:</th>
+                            <td>
+                                <a href="{% url 'doctor_detail' appointment.doctor.pk %}">
+                                    {{ appointment.doctor.last_name }} {{ appointment.doctor.first_name }} - {{ appointment.doctor.specialty }}
+                                </a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Дата:</th>
+                            <td>{{ appointment.date }}</td>
+                        </tr>
+                        <tr>
+                            <th>Время:</th>
+                            <td>{{ appointment.time }}</td>
+                        </tr>
+                        <tr>
+                            <th>Статус:</th>
+                            <td>
+                                {% if appointment.status == 'scheduled' %}
+                                <span class="badge bg-primary">Запланировано</span> {% elif appointment.status == 'confirmed' %}
+                                <span class="badge bg-success">Подтверждено</span> {% elif appointment.status == 'completed' %}
+                                <span class="badge bg-secondary">Завершено</span> {% elif appointment.status == 'cancelled' %}
+                                <span class="badge bg-danger">Отменено</span> {% endif %}
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Причина обращения:</th>
+                            <td>{{ appointment.reason|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Диагноз:</th>
+                            <td>{{ appointment.diagnosis|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Заметки:</th>
+                            <td>{{ appointment.notes|default:"-" }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear"></i> Действия</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'appointment_update' appointment.pk %}" class="btn btn-success">
+                            <i class="bi bi-pencil"></i> Редактировать
+                        </a>
+                        <a href="{% url 'appointment_delete' appointment.pk %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

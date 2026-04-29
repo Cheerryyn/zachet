@@ -1,0 +1,91 @@
+{% extends 'base.html' %} {% block title %}{% if object %}Редактировать{% else %}Создать{% endif %} запись - МедБук{% endblock %} {% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'appointment_list' %}">Записи</a></li>
+            <li class="breadcrumb-item active">{% if object %}Редактирование{% else %}Создание{% endif %} записи</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> {% if object %}Редактировать{% else %}Создать{% endif %} запись на прием</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="id_patient" class="form-label">Пациент *</label>
+                                <select class="form-select" id="id_patient" name="patient" required>
+                                    <option value="">Выберите пациента</option>
+                                    {% for patient in form.patient.field.queryset %}
+                                    <option value="{{ patient.pk }}" {% if form.patient.value == patient.pk %}selected{% endif %}>
+                                        {{ patient.last_name }} {{ patient.first_name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_doctor" class="form-label">Врач *</label>
+                                <select class="form-select" id="id_doctor" name="doctor" required>
+                                    <option value="">Выберите врача</option>
+                                    {% for doctor in form.doctor.field.queryset %}
+                                    <option value="{{ doctor.pk }}" {% if form.doctor.value == doctor.pk %}selected{% endif %}>
+                                        {{ doctor.last_name }} {{ doctor.first_name }} - {{ doctor.specialty }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_date" class="form-label">Дата приема *</label>
+                                <input type="date" class="form-control" id="id_date" name="date" value="{{ form.date.value|default:'' }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_time" class="form-label">Время приема *</label>
+                                <input type="time" class="form-control" id="id_time" name="time" value="{{ form.time.value|default:'' }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="id_status" class="form-label">Статус</label>
+                                <select class="form-select" id="id_status" name="status">
+                                    <option value="scheduled" {% if form.status.value == 'scheduled' %}selected{% endif %}>Запланировано</option>
+                                    <option value="confirmed" {% if form.status.value == 'confirmed' %}selected{% endif %}>Подтверждено</option>
+                                    <option value="completed" {% if form.status.value == 'completed' %}selected{% endif %}>Завершено</option>
+                                    <option value="cancelled" {% if form.status.value == 'cancelled' %}selected{% endif %}>Отменено</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label for="id_reason" class="form-label">Причина обращения</label>
+                                <textarea class="form-control" id="id_reason" name="reason" rows="2">{{ form.reason.value|default:'' }}</textarea>
+                            </div>
+                            {% if object %}
+                            <div class="col-12">
+                                <label for="id_diagnosis" class="form-label">Диагноз</label>
+                                <textarea class="form-control" id="id_diagnosis" name="diagnosis" rows="2">{{ form.diagnosis.value|default:'' }}</textarea>
+                            </div>
+                            <div class="col-12">
+                                <label for="id_notes" class="form-label">Заметки</label>
+                                <textarea class="form-control" id="id_notes" name="notes" rows="2">{{ form.notes.value|default:'' }}</textarea>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-warning btn-lg">
+                                <i class="bi bi-check-circle"></i> Сохранить
+                            </button>
+                            <a href="{% url 'appointment_list' %}" class="btn btn-outline-secondary">
+                                Отмена
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

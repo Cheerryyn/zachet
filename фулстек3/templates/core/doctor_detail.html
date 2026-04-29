@@ -1,0 +1,74 @@
+{% extends 'base.html' %} {% block title %}{{ doctor.last_name }} {{ doctor.first_name }} - МедБук{% endblock %} {% block content %}
+<div class="container my-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Главная</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'doctor_list' %}">Врачи</a></li>
+            <li class="breadcrumb-item active">{{ doctor.last_name }} {{ doctor.first_name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0"><i class="bi bi-doctor"></i> Информация о враче</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-borderless">
+                        <tr>
+                            <th width="200">Фамилия:</th>
+                            <td>{{ doctor.last_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Имя:</th>
+                            <td>{{ doctor.first_name }}</td>
+                        </tr>
+                        <tr>
+                            <th>Специальность:</th>
+                            <td>{{ doctor.specialty }}</td>
+                        </tr>
+                        <tr>
+                            <th>Кабинет:</th>
+                            <td>{{ doctor.cabinet|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Стаж:</th>
+                            <td>{{ doctor.experience }} лет</td>
+                        </tr>
+                        <tr>
+                            <th>Телефон:</th>
+                            <td>{{ doctor.phone }}</td>
+                        </tr>
+                        <tr>
+                            <th>Email:</th>
+                            <td>{{ doctor.email|default:"-" }}</td>
+                        </tr>
+                        <tr>
+                            <th>Образование:</th>
+                            <td>{{ doctor.education|default:"-" }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0"><i class="bi bi-gear"></i> Действия</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'doctor_update' doctor.pk %}" class="btn btn-success">
+                            <i class="bi bi-pencil"></i> Редактировать
+                        </a>
+                        <a href="{% url 'doctor_delete' doctor.pk %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Удалить
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
